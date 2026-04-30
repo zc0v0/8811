@@ -1,5 +1,6 @@
 import pygame
 import sys
+import os
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, BOARD_SIZE, CELL_SIZE, BOARD_PADDING,
     BG_COLOR, BOARD_COLOR, LINE_COLOR, X_COLOR, O_COLOR, WIN_LINE_COLOR, TEXT_COLOR,
@@ -9,14 +10,41 @@ from constants import (
 from game_logic import GameBoard
 from ai import AIPlayer
 
+def get_chinese_font(size):
+    font_paths = [
+        "C:/Windows/Fonts/msyh.ttc",
+        "C:/Windows/Fonts/simhei.ttf",
+        "C:/Windows/Fonts/simsun.ttc",
+        "C:/Windows/Fonts/msyhbd.ttc",
+    ]
+    
+    for font_path in font_paths:
+        if os.path.exists(font_path):
+            try:
+                return pygame.font.Font(font_path, size)
+            except:
+                continue
+    
+    try:
+        return pygame.font.SysFont("microsoftyahei", size)
+    except:
+        pass
+    
+    try:
+        return pygame.font.SysFont("simhei", size)
+    except:
+        pass
+    
+    return pygame.font.Font(None, size)
+
 class TicTacToeGame:
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
         pygame.display.set_caption("井字棋游戏")
         self.clock = pygame.time.Clock()
-        self.font = pygame.font.Font(None, 36)
-        self.small_font = pygame.font.Font(None, 28)
+        self.font = get_chinese_font(36)
+        self.small_font = get_chinese_font(28)
         
         self.board = GameBoard()
         self.ai_player = None
